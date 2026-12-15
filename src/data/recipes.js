@@ -13,7 +13,7 @@ export const products = {
   olej: 'Olej',
 }
 
-// Kľúče v zozname surovín sú rovnaké ako v objekte products.
+// Kľúče v zozname surovín sú rovnaké ako v objekte products
 export const recipes = [
   {
     id: 'hrianky',

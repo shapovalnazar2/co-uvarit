@@ -8,7 +8,7 @@ import Icon from '../components/Icon.vue'
 
 const kitchen = useKitchenStore()
 
-// Pri výbere porovnávame iba identifikátory, množstvá sú až v detaile.
+// Pri výbere porovnávame iba identifikátory, množstvá sú až v detaile
 const matches = computed(() => recipes.map(recipe => {
   const needed = Object.keys(recipe.ingredients)
   const missing = needed.filter(id => !kitchen.selected.includes(id))

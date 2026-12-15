@@ -16,7 +16,7 @@ function saveIds(key, ids) {
   try {
     localStorage.setItem(key, JSON.stringify(ids))
   } catch {
-    // Pri zablokovanom úložisku zostane výber aspoň v pamäti.
+    // Pri zablokovanom úložisku zostane výber aspoň v pamäti
   }
 }
 
@@ -29,7 +29,7 @@ export const useKitchenStore = defineStore('kitchen', () => {
   const productKey = 'co-uvarit.products'
   const favoriteKey = 'co-uvarit.favorites'
 
-  // Každý zoznam obnovíme samostatne, aby chyba jedného neovplyvnila druhý.
+  // Každý zoznam obnovíme samostatne, aby chyba jedného neovplyvnila druhý
   const selected = ref(loadIds(productKey, Object.keys(products)))
   const favorites = ref(loadIds(favoriteKey, recipes.map(recipe => recipe.id)))
 
