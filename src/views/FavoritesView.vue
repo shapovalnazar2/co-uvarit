@@ -5,6 +5,7 @@ import { useKitchenStore } from '../stores/kitchen.js'
 import RecipeList from '../components/RecipeList.vue'
 
 const kitchen = useKitchenStore()
+// Vyberieme iba recepty, ktorých ID sa nachádza v zozname obľúbených receptov.
 const favorites = computed(() => recipes.filter(recipe => kitchen.favorites.includes(recipe.id)))
 </script>
 

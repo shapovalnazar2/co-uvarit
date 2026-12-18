@@ -9,13 +9,22 @@ import Icon from '../components/Icon.vue'
 const kitchen = useKitchenStore()
 
 // Pri výbere porovnávame iba identifikátory, množstvá sú až v detaile
+
+// Pre každý recept zistíme, ktoré suroviny používateľovi chýbajú.
 const matches = computed(() => recipes.map(recipe => {
+    // Získame identifikátory potrebných surovín bez ich množstva.
   const needed = Object.keys(recipe.ingredients)
+    // Vyberieme suroviny, ktoré používateľ nemá označené.
   const missing = needed.filter(id => !kitchen.selected.includes(id))
+
+  // Vytvoríme kópiu receptu so zoznamom chýbajúcich surovín.
   return { ...recipe, missing }
 }))
 
+
+// Vyberieme recepty, na ktoré máme všetky suroviny.
 const ready = computed(() => matches.value.filter(recipe => recipe.missing.length === 0))
+// Vyberieme recepty, na ktoré nám chýba presne jedna surovina.
 const almost = computed(() => matches.value.filter(recipe => recipe.missing.length === 1))
 </script>
 

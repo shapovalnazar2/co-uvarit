@@ -8,9 +8,14 @@ import RecipeTime from '../components/RecipeTime.vue'
 import ProductButton from '../components/ProductButton.vue'
 import EmptyState from '../components/EmptyState.vue'
 
+// Získame informácie o aktuálnej adrese stránky
 const route = useRoute()
 const kitchen = useKitchenStore()
+
+// Získame základnú cestu aplikácie pre načítanie obrázkov
 const base = import.meta.env.BASE_URL
+
+// Nájdeme konkrétny recept podľa ID z URL adresy
 const recipe = computed(() => recipes.find(item => item.id === route.params.id))
 </script>
 
